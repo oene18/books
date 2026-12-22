@@ -14,4 +14,8 @@ export class Book {
   describe(): string {
     return `${this.title} by ${this.author} (${this.year}) - ${this.isRead ? "read" : "not read yet"}`;
   }
+
+  markAsRead(): void {
+    this.isRead = true;
+  }
 }

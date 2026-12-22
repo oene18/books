@@ -1,4 +1,5 @@
 import { Book } from "./book";
+import { ReadingList } from "./reading-list";
 import "./style.css";
 
 const discovery = new Book(
@@ -8,6 +9,10 @@ const discovery = new Book(
   true,
 );
 const havelaar = new Book("Max Havelaar", "Multatuli", 1860, false);
+const readingList = new ReadingList();
+readingList.add(discovery);
+readingList.add(havelaar);
 
-console.log(discovery.describe());
-console.log(havelaar.describe());
+console.log(readingList.unread().length);
+havelaar.markAsRead();
+console.log(readingList.unread().length);
