@@ -20,4 +20,8 @@ export class ReadingList {
   unread(): Book[] {
     return this.#books.filter((book) => !book.isRead);
   }
+
+  all(): Book[] {
+    return [...this.#books];
+  }
 }

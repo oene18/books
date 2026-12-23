@@ -8,6 +8,7 @@ const form = getElement<HTMLFormElement>("#search-form");
 const input = getElement<HTMLInputElement>("#search-input");
 const resultList = getElement<HTMLUListElement>("#results");
 const statusText = getElement<HTMLParagraphElement>("#status");
+const readingListElement = getElement<HTMLUListElement>("#reading-list");
 const readingList = new ReadingList();
 
 form.addEventListener("submit", async (event) => {
@@ -40,10 +41,21 @@ function makeBookItem(book: Book): HTMLLIElement {
     const added = readingList.add(book);
     if (added) {
       statusText.textContent = `${book.title} added to your list`;
+      renderReadingList();
     } else {
       statusText.textContent = `${book.title} is already in your list`;
     }
   });
   item.append(addButton);
   return item;
+}
+
+function renderReadingList(): void {
+  readingListElement.replaceChildren(
+    ...readingList.all().map((book) => {
+      const listItem = document.createElement("li");
+      listItem.textContent = book.describe();
+      return listItem;
+    }),
+  );
 }
