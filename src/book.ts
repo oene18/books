@@ -1,12 +1,24 @@
 import type { SearchResult } from "./api";
 
-export class Book {
+export type BookData = {
+  title: string;
+  author: string;
+  year?: number;
+  isRead: boolean;
+};
+
+export class Book implements BookData {
   title: string;
   author: string;
   year: number | undefined;
   isRead: boolean;
 
-  constructor(title: string, author: string, year: number | undefined, isRead: boolean) {
+  constructor(
+    title: string,
+    author: string,
+    year: number | undefined,
+    isRead: boolean,
+  ) {
     this.title = title;
     this.author = author;
     this.year = year;
@@ -20,6 +32,10 @@ export class Book {
       result.first_publish_year,
       false,
     );
+  }
+
+  static fromBookData(data: BookData): Book {
+    return new Book(data.title, data.author, data.year, data.isRead);
   }
 
   describe(): string {
