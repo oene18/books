@@ -3,6 +3,7 @@ import { searchBooks } from "./api";
 import { ReadingList } from "./reading-list";
 import "./style.css";
 import { getElement } from "./dom";
+import { saveBooks, loadBooks } from "./storage";
 
 const form = getElement<HTMLFormElement>("#search-form");
 const input = getElement<HTMLInputElement>("#search-input");
@@ -41,7 +42,7 @@ function makeBookItem(book: Book): HTMLLIElement {
     const added = readingList.add(book);
     if (added) {
       statusText.textContent = `${book.title} added to your list`;
-      renderReadingList();
+      updateReadingList();
     } else {
       statusText.textContent = `${book.title} is already in your list`;
     }
@@ -61,7 +62,7 @@ function renderReadingList(): void {
         readButton.textContent = "Mark as read";
         readButton.addEventListener("click", () => {
           book.markAsRead();
-          renderReadingList();
+          updateReadingList();
         });
         listItem.append(readButton);
       }
@@ -69,3 +70,13 @@ function renderReadingList(): void {
     }),
   );
 }
+
+function updateReadingList(): void {
+  saveBooks(readingList.all());
+  renderReadingList();
+}
+
+for (const book of loadBooks()) {
+  readingList.add(book);
+}
+renderReadingList();
