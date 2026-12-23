@@ -17,5 +17,9 @@ readingList.add(havelaar);
 console.log(readingList.unread().length);
 havelaar.markAsRead();
 console.log(readingList.unread().length);
-console.log(await searchBooks("max havelaar"));
-""
+
+const results = await searchBooks("max havelaar");
+const books = results.map((result) => Book.fromSearchResult(result));
+for (const book of books) {
+  console.log(book.describe());
+}
