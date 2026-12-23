@@ -55,6 +55,16 @@ function renderReadingList(): void {
     ...readingList.all().map((book) => {
       const listItem = document.createElement("li");
       listItem.textContent = book.describe();
+      if (!book.isRead) {
+        const readButton = document.createElement("button");
+        readButton.type = "button";
+        readButton.textContent = "Mark as read";
+        readButton.addEventListener("click", () => {
+          book.markAsRead();
+          renderReadingList();
+        });
+        listItem.append(readButton);
+      }
       return listItem;
     }),
   );
