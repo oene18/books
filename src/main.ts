@@ -1,5 +1,6 @@
 import { Book } from "./book";
 import { ReadingList } from "./reading-list";
+import { searchBooks } from "./api";
 import "./style.css";
 
 const discovery = new Book(
@@ -16,3 +17,5 @@ readingList.add(havelaar);
 console.log(readingList.unread().length);
 havelaar.markAsRead();
 console.log(readingList.unread().length);
+console.log(await searchBooks("max havelaar"));
+""
