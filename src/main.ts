@@ -1,5 +1,6 @@
 import { Book } from "./book";
 import { searchBooks } from "./api";
+import { ReadingList } from "./reading-list";
 import "./style.css";
 import { getElement } from "./dom";
 
@@ -7,6 +8,7 @@ const form = getElement<HTMLFormElement>("#search-form");
 const input = getElement<HTMLInputElement>("#search-input");
 const resultList = getElement<HTMLUListElement>("#results");
 const statusText = getElement<HTMLParagraphElement>("#status");
+const readingList = new ReadingList();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -31,5 +33,17 @@ form.addEventListener("submit", async (event) => {
 function makeBookItem(book: Book): HTMLLIElement {
   const item = document.createElement("li");
   item.textContent = book.describe();
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.textContent = "Add";
+  addButton.addEventListener("click", () => {
+    const added = readingList.add(book);
+    if (added) {
+      statusText.textContent = `${book.title} added to your list`;
+    } else {
+      statusText.textContent = `${book.title} is already in your list`;
+    }
+  });
+  item.append(addButton);
   return item;
 }
