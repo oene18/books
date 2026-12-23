@@ -1,25 +1,21 @@
 import { Book } from "./book";
-import { ReadingList } from "./reading-list";
 import { searchBooks } from "./api";
 import "./style.css";
+import { getElement } from "./dom";
 
-const discovery = new Book(
-  "De ontdekking van de hemel",
-  "Harry Mulisch",
-  1992,
-  true,
-);
-const havelaar = new Book("Max Havelaar", "Multatuli", 1860, false);
-const readingList = new ReadingList();
-readingList.add(discovery);
-readingList.add(havelaar);
+const form = getElement<HTMLFormElement>("#search-form");
+const input = getElement<HTMLInputElement>("#search-input");
+const resultList = getElement<HTMLDataListElement>("#results");
 
-console.log(readingList.unread().length);
-havelaar.markAsRead();
-console.log(readingList.unread().length);
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const results = await searchBooks(input.value);
+  const books = results.map((result) => Book.fromSearchResult(result));
+  resultList.replaceChildren(...books.map((book) => makeBookItem(book)));
+});
 
-const results = await searchBooks("max havelaar");
-const books = results.map((result) => Book.fromSearchResult(result));
-for (const book of books) {
-  console.log(book.describe());
+function makeBookItem(book: Book): HTMLLIElement {
+  const item = document.createElement("li");
+  item.textContent = book.describe();
+  return item;
 }
