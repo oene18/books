@@ -23,10 +23,14 @@ li {
   padding: 10px;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
   margin-bottom: 5px;
 }
 
 li button:first-of-type {
   margin-left: auto;
+}
+
+.cover {
+  width: 2.5rem;
 }

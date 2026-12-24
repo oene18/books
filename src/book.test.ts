@@ -20,3 +20,8 @@ test("keeps all data after saving and loading", () => {
 
   expect(restored).toEqual(book);
 });
+
+test("undefined cover", () => {
+  const bookWithoutCover = new Book("Max Havelaar", "Multatuli", 1860, true);
+  expect(bookWithoutCover.coverUrl).toBeUndefined();
+});

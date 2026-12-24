@@ -49,6 +49,11 @@ export class Book implements BookData {
     );
   }
 
+  get coverUrl(): string | undefined {
+    if (this.coverId === undefined) return undefined;
+    return `https://covers.openlibrary.org/b/id/${this.coverId}-S.jpg`;
+  }
+
   describe(): string {
     return `${this.title} by ${this.author} (${this.year ? this.year : "year unknown"}) - ${this.isRead ? "read" : "not read yet"}`;
   }

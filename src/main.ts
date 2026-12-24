@@ -72,6 +72,7 @@ function makeBookItem(book: Book): HTMLLIElement {
     }
   });
   item.append(addButton);
+  addCover(item, book);
   return item;
 }
 
@@ -98,6 +99,7 @@ function renderReadingList(): void {
         });
         listItem.append(readButton);
       }
+      addCover(listItem, book);
       return listItem;
     }),
   );
@@ -106,6 +108,15 @@ function renderReadingList(): void {
 function updateReadingList(): void {
   saveBooks(readingList.all());
   renderReadingList();
+}
+
+function addCover(item: HTMLLIElement, book: Book): void {
+  if (!book.coverUrl) return;
+  const cover = document.createElement("img");
+  cover.src = book.coverUrl;
+  cover.alt = "";
+  cover.className = "cover";
+  item.prepend(cover);
 }
 
 for (const book of loadBooks()) {
