@@ -80,6 +80,14 @@ function renderReadingList(): void {
     ...readingList.all().map((book) => {
       const listItem = document.createElement("li");
       listItem.textContent = book.describe();
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.textContent = "Remove";
+      removeButton.addEventListener("click", () => {
+        readingList.remove(book);
+        updateReadingList();
+      });
+      listItem.append(removeButton);
       if (!book.isRead) {
         const readButton = document.createElement("button");
         readButton.type = "button";

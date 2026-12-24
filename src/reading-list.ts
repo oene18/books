@@ -17,6 +17,12 @@ export class ReadingList {
     return true;
   }
 
+  remove(book: Book): void {
+    this.#books = this.#books.filter(
+      (bookFromList) => (bookFromList !== book),
+    );
+  }
+
   unread(): Book[] {
     return this.#books.filter((book) => !book.isRead);
   }

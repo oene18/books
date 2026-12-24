@@ -21,3 +21,15 @@ test("refuse to duplicate book", () => {
   expect(addedAgain).toBe(false);
   expect(list.all().length).toBe(1);
 });
+
+test("removes a book", () => {
+  const list = new ReadingList();
+  const havelaar = new Book("Max Havelaar", "Multatuli", 1860, false);
+  const discovery = new Book("De ontdekking van de hemel", "Harry Mulisch", 1992, false);
+  list.add(havelaar);
+  list.add(discovery);
+
+  list.remove(havelaar);
+
+  expect(list.all()).toEqual([discovery]);
+});
