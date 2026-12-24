@@ -12,13 +12,30 @@ const statusText = getElement<HTMLParagraphElement>("#status");
 const readingListElement = getElement<HTMLUListElement>("#reading-list");
 const readingList = new ReadingList();
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
-  statusText.textContent = "Searching...";
-  resultList.replaceChildren();
+  search(input.value.trim());
+});
 
+let timer: number | undefined;
+
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    search(input.value.trim());
+  }, 400);
+});
+
+async function search(query: string): Promise<void> {
+  resultList.replaceChildren();
+  if (query.length < 3) {
+    statusText.textContent = "";
+    return;
+  }
+
+  statusText.textContent = "Searching...";
   try {
-    const results = await searchBooks(input.value);
+    const results = await searchBooks(query);
     const books = results.map((result) => Book.fromSearchResult(result));
     if (books.length === 0) {
       statusText.textContent = "No books found";
@@ -30,7 +47,7 @@ form.addEventListener("submit", async (event) => {
     statusText.textContent = "Something went wrong. Please try again.";
     console.error(error);
   }
-});
+}
 
 function makeBookItem(book: Book): HTMLLIElement {
   const item = document.createElement("li");
