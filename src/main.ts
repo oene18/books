@@ -26,7 +26,13 @@ input.addEventListener("input", () => {
   }, 400);
 });
 
+let currentSearch: AbortController | undefined;
+
 async function search(query: string): Promise<void> {
+  currentSearch?.abort();
+  const controller = new AbortController();
+  currentSearch = controller;
+
   resultList.replaceChildren();
   if (query.length < 3) {
     statusText.textContent = "";
@@ -35,7 +41,7 @@ async function search(query: string): Promise<void> {
 
   statusText.textContent = "Searching...";
   try {
-    const results = await searchBooks(query);
+    const results = await searchBooks(query, controller.signal);
     const books = results.map((result) => Book.fromSearchResult(result));
     if (books.length === 0) {
       statusText.textContent = "No books found";
@@ -44,6 +50,7 @@ async function search(query: string): Promise<void> {
     statusText.textContent = `${books.length} books found`;
     resultList.replaceChildren(...books.map((book) => makeBookItem(book)));
   } catch (error) {
+    if (controller.signal.aborted) return;
     statusText.textContent = "Something went wrong. Please try again.";
     console.error(error);
   }
