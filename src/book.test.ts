@@ -14,3 +14,9 @@ test("description without year", () => {
     "A book without a year by some author (year unknown) - not read yet",
   );
 });
+test("keeps all data after saving and loading", () => {
+  const book = new Book("Max Havelaar", "Multatuli", 1860, true, 4270871);
+  const restored = Book.fromBookData(JSON.parse(JSON.stringify(book)));
+
+  expect(restored).toEqual(book);
+});
